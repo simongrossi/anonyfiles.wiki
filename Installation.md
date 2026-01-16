@@ -1,21 +1,24 @@
 # Guide d'Installation
 
 Anonyfiles est conçu pour être modulaire. Vous pouvez l'installer de plusieurs façons selon vos besoins :
-1. **Docker** : Pour tester l'API sans rien installer.
-2. **Standard (Pip)** : Pour utiliser la CLI ou développer.
-3. **Interface Graphique (GUI)** : Pour une utilisation bureautique.
+
+1. **Docker** : Pour tester l'API sans rien installer sur votre machine.
+2. **Standard (Pip)** : Pour utiliser la CLI ou développer (Python).
+3. **Interface Graphique (GUI)** : Pour une utilisation bureautique (Desktop).
 
 ---
 
 ## 🐳 Méthode Rapide : Docker (API)
 
-C'est la méthode la plus simple pour lancer l'API REST sans gérer les dépendances Python sur votre machine.
+C'est la méthode la plus simple pour lancer l'API REST sans gérer les dépendances Python.
 
 ### Lancement en une commande
+
+Exécutez cette commande dans votre terminal à la racine du projet :
+
 ```bash
 docker build -t anonyfiles . && docker run -p 8000:8000 anonyfiles
-
-Une fois le conteneur lancé :
+Une fois le conteneur lancé, accédez à :
 
 Documentation API (Swagger) : [http://localhost:8000/docs](https://www.google.com/search?q=http://localhost:8000/docs)
 
@@ -39,15 +42,11 @@ git clone [https://github.com/simongrossi/anonyfiles.git](https://github.com/sim
 cd anonyfiles
 3. Installation des dépendances
 
-Vous pouvez installer le projet en mode éditable :
-
-Bash
-pip install -e .
-Ou installer les dépendances figées (recommandé pour la stabilité) :
+Vous pouvez installer le projet avec les dépendances figées (recommandé) :
 
 Bash
 pip install -r requirements.txt
-Note : Le fichier requirements.txt à la racine installe les dépendances nécessaires pour le Core, la CLI et l'API.
+(Le fichier requirements.txt à la racine installe tout le nécessaire pour le Core, la CLI et l'API).
 
 4. Téléchargement du modèle de langue (Indispensable)
 
@@ -55,11 +54,11 @@ Anonyfiles utilise spaCy pour la reconnaissance d'entités (NER). Vous devez té
 
 Bash
 python -m spacy download fr_core_news_md
-(Si vous rencontrez des erreurs de permissions, essayez avec sudo ou vérifiez que votre environnement virtuel est bien activé).
+(Si vous avez des erreurs de permissions, essayez avec sudo ou vérifiez que votre environnement virtuel est actif).
 
 5. Vérification
 
-Vérifiez que la CLI est correctement installée :
+Vérifiez que la CLI fonctionne :
 
 Bash
 anonyfiles-cli --help
@@ -68,15 +67,15 @@ L'interface graphique nécessite des outils supplémentaires pour être compilé
 
 Prérequis GUI
 
-Node.js (v18+) & npm/yarn.
+Node.js (v18+) & npm.
 
 Rust & Cargo (Voir [guide d'installation Rust](https://www.rust-lang.org/tools/install)).
 
-Avoir installé la CLI Python (voir section précédente) et s'assurer qu'elle est accessible dans le PATH.
+La CLI Python doit être installée et accessible dans le PATH.
 
 Installation et Lancement
 
-Allez dans le dossier GUI :
+Allez dans le dossier de la GUI :
 
 Bash
 cd anonyfiles_gui
@@ -89,13 +88,13 @@ Lancez l'application en mode développement :
 Bash
 npm run tauri dev
 ⚙️ Scripts d'Automatisation (Environnements de Dev)
-Pour les développeurs, le projet fournit des scripts pour créer et gérer des environnements virtuels isolés (env-cli, env-api, env-gui).
+Pour les développeurs, des scripts permettent de créer des environnements virtuels isolés (env-cli, env-api, env-gui).
 
 🐧 Linux / macOS (Makefile)
 
-Utilisez le Makefile à la racine pour automatiser l'installation.
+Utilisez le Makefile à la racine :
 
-Installation complète (setup) : Crée les environnements virtuels et installe toutes les dépendances.
+Installation complète (setup) :
 
 Bash
 make setup
@@ -107,15 +106,11 @@ Lancer un test CLI :
 
 Bash
 make cli
-Nettoyage :
-
-Bash
-make clean
-Utilisateurs Debian/Ubuntu : Si vous n'avez pas Python/Pip installés, vous pouvez lancer sudo make install-deps-debian au préalable.
+Note Debian/Ubuntu : Si nécessaire, lancez sudo make install-deps-debian pour installer les paquets système manquants.
 
 🪟 Windows (PowerShell)
 
-Utilisez le script anonyfiles.ps1 à la racine.
+Utilisez le script anonyfiles.ps1 à la racine :
 
 Installation (Setup) :
 
@@ -130,20 +125,20 @@ Lancer la CLI :
 PowerShell
 ./anonyfiles.ps1 -action cli
 📦 Déploiement API (Production)
-Pour déployer l'API sur un serveur (via Systemd, Docker ou Railway), consultez le dossier deploy/ du projet.
+Pour déployer l'API sur un serveur, consultez le dossier deploy/.
 
 Service Systemd (Linux)
 
-Un fichier exemple deploy/anonyfiles-api.service est fourni.
+Un exemple deploy/anonyfiles-api.service est fourni.
 
-Copiez le fichier dans /etc/systemd/system/.
+Copiez-le dans /etc/systemd/system/.
 
-Configurez les variables d'environnement (User, Chemins).
+Configurez les variables (User, Chemins).
 
 Activez le service : systemctl enable --now anonyfiles-api.
 
-Variables d'environnement principales
+Variables d'environnement
 
-ANONYFILES_JOBS_DIR : Dossier de stockage des jobs (défaut: jobs/).
+ANONYFILES_JOBS_DIR : Dossier des jobs (défaut: jobs/).
 
-ANONYFILES_CORS_ORIGINS : Origines autorisées pour l'API (ex: http://localhost:3000).
+ANONYFILES_CORS_ORIGINS : Origines autorisées (ex: http://localhost:3000).
